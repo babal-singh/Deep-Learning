@@ -1,6 +1,13 @@
 # Deep Learning
 
-Practicals for the Deep Learning course. Each one ships with its own `spec.md`, `architecture.md`, `tasks.md` and AI-usage rules.
+Practicals for the Deep Learning course.
+
+**How they were built:** all the code was written by Claude (AI) following my instructions. For each practical I wrote the documents that guide it:
+
+- `spec.md`: what the result must do, and how to check it.
+- `architecture.md`: how the code is organised.
+- `tasks.md`: the step-by-step work plan.
+- `aiRules.md` / `reglesIA.md`: rules the AI must follow.
 
 ## Practica 1
 
