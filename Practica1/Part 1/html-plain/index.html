@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training Log Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Plain version of html/index.html: the same sections, ids and scripts,
+       separated by horizontal rules instead of coloured panels. -->
+
+  <!-- Page title -->
+  <header>
+    <h1>Training Log Viewer</h1>
+  </header>
+
+  <main>
+
+    <hr>
+
+    <!-- Controls: CSV file selector and current data source -->
+    <section id="controls" aria-label="Data source">
+      <label for="file-input">Load a training log (.csv):</label>
+      <input type="file" id="file-input" accept=".csv">
+      <p>Current source: <span id="source-label">Sample data</span></p>
+    </section>
+
+    <!-- Status area: loading and error messages -->
+    <div id="status" aria-live="polite"></div>
+
+    <hr>
+
+    <!-- Summary panel: filled by renderSummary() -->
+    <section id="summary-panel">
+      <h2>Summary</h2>
+      <dl id="summary"></dl>
+    </section>
+
+    <hr>
+
+    <!-- Anomaly panel: filled by renderAnomalies() -->
+    <section id="anomaly-panel">
+      <h2>Anomalies</h2>
+      <ul id="anomalies"></ul>
+    </section>
+
+    <hr>
+
+    <!-- Chart area: drawn by renderCharts().
+         Each canvas has its own wrapper because Chart.js sizes a chart from its parent. -->
+    <section id="chart-area">
+      <h2>Learning curves</h2>
+      <!-- Shown only when the Chart.js library could not be loaded -->
+      <p id="chart-note" class="placeholder" hidden>Charts are unavailable because Chart.js could not be loaded. Check the internet connection and reload the page.</p>
+      <div class="charts">
+        <div class="chart-box">
+          <canvas id="loss-chart" role="img" aria-label="Training and validation loss per epoch"></canvas>
+        </div>
+        <div class="chart-box">
+          <canvas id="acc-chart" role="img" aria-label="Training and validation accuracy per epoch"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- Data table: built by renderTable() -->
+    <section id="table-area">
+      <h2>Epoch data</h2>
+      <div id="table-container"></div>
+    </section>
+
+  </main>
+
+  <!-- Scripts go last, so the elements above already exist when they run.
+       The order matters: app.js uses Chart.js and the sample data. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4" crossorigin="anonymous"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

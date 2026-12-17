@@ -1,0 +1,202 @@
+/* Training Log Viewer: plain styles, in the spirit of an early-2000s web page.
+   Black text on a white page, a serif font, horizontal rules between the
+   sections and a bordered table. Colour is used only for the severity word of
+   a message. Sizes use CSS logical properties: "inline" is the horizontal
+   direction and "block" the vertical one (for English text). */
+
+/* ----- Page: one centred column of plain text ----- */
+
+body {
+  max-inline-size: 900px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  color: #000000;
+  background: #ffffff;
+}
+
+h2 {
+  margin: 12px 0 8px;
+}
+
+/* ----- Controls ----- */
+
+#controls label,
+#source-label {
+  font-weight: bold;
+}
+
+#file-input {
+  max-inline-size: 100%;
+}
+
+#controls p {
+  margin: 8px 0;
+}
+
+/* ----- Status area: loading and error messages ----- */
+
+#status {
+  margin: 12px 0;
+}
+
+/* No message, no gap. */
+#status:empty {
+  display: none;
+}
+
+#status.loading {
+  font-style: italic;
+}
+
+#status.error {
+  font-weight: bold;
+  color: #cc0000;
+}
+
+#status.error::before {
+  content: "Error: ";
+}
+
+/* ----- Summary panel: a bulleted list, one line per value ----- */
+
+#summary {
+  margin: 0;
+  padding-inline-start: 24px;
+}
+
+.summary-item {
+  display: list-item;
+  margin: 4px 0;
+}
+
+/* Label, value and detail share one line: "Label: value (detail)". */
+.summary-item dt {
+  display: inline;
+  font-weight: bold;
+}
+
+.summary-item dt::after {
+  content: ": ";
+}
+
+.summary-item dd {
+  display: inline;
+  margin: 0;
+}
+
+.summary-item .summary-detail::before {
+  content: " (";
+}
+
+.summary-item .summary-detail::after {
+  content: ")";
+}
+
+/* Highlighted line: the final accuracy gap is above GAP_WARN. */
+.summary-item.warn {
+  font-weight: bold;
+}
+
+.summary-item .summary-warning {
+  margin-inline-start: 8px;
+  color: #b35900;
+}
+
+/* ----- Anomaly messages: a bulleted list ----- */
+
+#anomalies {
+  margin: 0;
+  padding-inline-start: 24px;
+}
+
+.anomaly {
+  margin: 4px 0;
+}
+
+/* Each message starts with its severity in words. The colour only repeats it:
+   red for an error, amber for a warning, blue for information, green for OK. */
+.anomaly::before {
+  font-weight: bold;
+}
+
+.anomaly.error::before   { content: "[Error] ";   color: #cc0000; }
+.anomaly.warning::before { content: "[Warning] "; color: #b35900; }
+.anomaly.info::before    { content: "[Info] ";    color: #0000cc; }
+.anomaly.ok::before      { content: "[OK] ";      color: #008000; }
+
+/* ----- Charts: side by side on wide screens, stacked on narrow ones ----- */
+
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Chart.js sizes each chart from this box, so the box needs a size of its own.
+   The zero minimum lets it shrink inside the grid when the window gets narrower. */
+.chart-box {
+  position: relative;
+  block-size: 300px;
+  min-inline-size: 0;
+  border: 1px solid #808080;
+}
+
+/* A cleared canvas goes back to its default 300px, wider than a narrow box. */
+.chart-box canvas {
+  max-inline-size: 100%;
+}
+
+@media (max-width: 700px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ----- Data table: grey header, a border around every cell ----- */
+
+/* Long logs scroll inside this box instead of stretching the page. */
+#table-container {
+  max-block-size: 420px;
+  overflow: auto;
+}
+
+/* The grid lines are drawn cell by cell (after and below each cell, plus one
+   before the first column) so that they stay attached to the sticky header. */
+table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-inline-start: 1px solid #808080;
+}
+
+th,
+td {
+  padding: 3px 10px;
+  text-align: end;
+  border-block-end: 1px solid #808080;
+  border-inline-end: 1px solid #808080;
+}
+
+/* Highlighted header that stays visible while the rows scroll. */
+th {
+  position: sticky;
+  inset-block-start: 0;
+  border-block-start: 1px solid #808080;
+  background: #d9d9d9;
+}
+
+/* On narrow screens the cells get less padding, so the five columns fit. */
+@media (max-width: 480px) {
+  th,
+  td {
+    padding: 3px 5px;
+  }
+}
+
+/* Message shown where content is missing (no data, charts unavailable). */
+.placeholder {
+  margin: 8px 0;
+  font-style: italic;
+}
